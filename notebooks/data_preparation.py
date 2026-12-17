@@ -1,8 +1,22 @@
 import pandas as pd
 
-rent_all = pd.read_csv("C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_market_clean.csv")
-population_clean = pd.read_csv("C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/victoria_population_clean.csv")
-affordability_all = pd.read_csv("C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_affordability_clean.csv")
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+
+rent_all = pd.read_csv(
+    PROCESSED_DIR / "rental_market_clean.csv"
+)
+
+population_clean = pd.read_csv(
+    PROCESSED_DIR / "victoria_population_clean.csv"
+)
+
+affordability_all = pd.read_csv(
+    PROCESSED_DIR / "rental_affordability_clean.csv"
+)
 
 rent_annual = rent_all[
     (rent_all["Dwelling_Type"] == "All properties")
@@ -656,6 +670,6 @@ pressure_export = eligible[
 ].copy()
 
 pressure_export.to_csv(
-    "C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_pressure_scores.csv",
+    PROCESSED_DIR / "rental_pressure_scores.csv",
     index=False
 )

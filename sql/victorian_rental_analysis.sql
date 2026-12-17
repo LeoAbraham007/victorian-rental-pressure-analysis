@@ -1,3 +1,5 @@
+-- Run the MySQL client from the project root directory.
+-- LOAD DATA LOCAL INFILE paths below are relative to the repository root.
 CREATE DATABASE IF NOT EXISTS victorian_rental_analysis;
 
 USE victorian_rental_analysis;
@@ -84,7 +86,7 @@ SHOW VARIABLES LIKE 'local_infile';
 -- =========================================================
 
 LOAD DATA LOCAL INFILE
-'C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_market_clean.csv'
+'data/processed/rental_market_clean.csv'
 INTO TABLE rental_market
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -112,7 +114,7 @@ SET
 -- =========================================================
 
 LOAD DATA LOCAL INFILE
-'C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_affordability_clean.csv'
+'data/processed/rental_affordability_clean.csv'
 INTO TABLE rental_affordability
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -137,7 +139,7 @@ SET
 -- =========================================================
 
 LOAD DATA LOCAL INFILE
-'C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/victoria_population_clean.csv'
+'data/processed/victoria_population_clean.csv'
 INTO TABLE population
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -167,7 +169,7 @@ SET
 -- =========================================================
 
 LOAD DATA LOCAL INFILE
-'C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_pressure_scores.csv'
+'data/processed/rental_pressure_scores.csv'
 INTO TABLE rental_pressure
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'

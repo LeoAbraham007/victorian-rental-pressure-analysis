@@ -1,6 +1,12 @@
 import pandas as pd
 
-rent_file = "C:/Users/leoam/Victorian_Rental_Pressure_Project/data/raw/Quarterly median rents by Local Government Area - June Quarter 2026.xlsx"
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+
+rent_file = RAW_DIR / "Quarterly median rents by Local Government Area - June Quarter 2026.xlsx"
 excel_file = pd.ExcelFile(rent_file)
 
 ##print(excel_file.sheet_names)
@@ -159,7 +165,7 @@ rent_long = rent_long[
 #print(rent_long.head())
 #print(rent_long.shape)
 
-output_file = "C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rent_all_properties_clean.csv"
+output_file = PROCESSED_DIR / "rent_all_properties_clean.csv"
 rent_long.to_csv(
     output_file,
     index=False
@@ -316,6 +322,6 @@ print(missing_by_type)
 print(rent_all.head(5))
 
 rent_all.to_csv(
-    "C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_market_clean.csv",
+    PROCESSED_DIR / "rental_market_clean.csv",
     index=False
 )

@@ -1,6 +1,12 @@
 import pandas as pd
 
-affordable_file = "C:/Users/leoam/Victorian_Rental_Pressure_Project/data/raw/Affordable rental dwellings by Local Government Area - June Quarter 2026.xlsx"
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+
+affordable_file = RAW_DIR / "Affordable rental dwellings by Local Government Area - June Quarter 2026.xlsx"
 excel_file = pd.ExcelFile(affordable_file)
 
 #print(excel_file.sheet_names)
@@ -35,7 +41,9 @@ affordable_clean = affordable_clean.reset_index(drop=True)
 print(affordable_clean.head())
 print(affordable_clean.shape)
 
-rent_all = pd.read_csv("C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_market_clean.csv")
+rent_all = pd.read_csv(
+    PROCESSED_DIR / "rental_market_clean.csv"
+)
 
 valid_lgas = rent_all["LGA"].unique()
 
@@ -339,6 +347,6 @@ print(
 )
 
 affordability_all.to_csv(
-    "C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_affordability_clean.csv",
+    PROCESSED_DIR / "rental_affordability_clean.csv",
     index=False
 )

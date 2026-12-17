@@ -1,6 +1,12 @@
 import pandas as pd
 
-abs_file = "C:/Users/leoam/Victorian_Rental_Pressure_Project/data/raw/14100DO0001_2011-25.xlsx"
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+
+abs_file = RAW_DIR / "14100DO0001_2011-25.xlsx"
 
 population_raw = pd.read_excel(
     abs_file,
@@ -75,7 +81,9 @@ population_vic["Population_Density"] = pd.to_numeric(
 
 print(population_vic.isna().sum())
 
-rent_all = pd.read_csv("C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/rental_market_clean.csv")
+rent_all = pd.read_csv(
+    PROCESSED_DIR / "rental_market_clean.csv"
+)
 
 rent_lgas = set(rent_all["LGA"].unique())
 population_lgas = set(population_vic["LGA"].unique())
@@ -190,6 +198,6 @@ population_clean = population_vic[
 ].copy()
 
 population_clean.to_csv(
-    "C:/Users/leoam/Victorian_Rental_Pressure_Project/data/processed/victoria_population_clean.csv",
+    PROCESSED_DIR / "victoria_population_clean.csv",
     index=False
 )
